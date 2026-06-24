@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>S.Coffee — Смоленск · кофейня, меню, бронь</title>
+<meta name="description" content="Уютная кофейня S.Coffee в Смоленске. Specialty кофе, авторские напитки, десерты и завтраки. Меню, бронь столика, доставка." />
+<meta name="theme-color" content="#3A2517" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="S.Coffee — Смоленск" />
+<meta property="og:description" content="Меню с фото, бронь столика в кофейне S.Coffee." />
+<meta property="og:image" content="https://image.qwenlm.ai/public_source/fca106bb-9b49-44a0-b3ae-d127bdd64141/1206e959b-97e6-44ed-bf05-f80fdbd59d03.png" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M62 30c-8 0-14 6-14 14 0 5 3 9 7 11l-3 8c-2 5-7 8-12 8-4 0-7-2-7-5 0-2 1-4 3-5l2-6c-5-3-9-8-9-15 0-11 9-20 20-20 6 0 11 3 14 7l-4 5c-2-3-6-5-10-5-8 0-14 6-14 14 0 5 3 10 8 12l3-8c3-7 9-12 16-12v6z' fill='%233A2517'/><path d='M70 22c0-4 3-7 6-7s6 3 6 7c0 3-2 5-4 6l2 8c-1 0-3-1-4-3l-4 2c0-2 1-4 0-6-1-2-2-4-2-7z' fill='%235A3A25'/><path d='M74 18c0-3 1-5 2-5s2 2 2 5' stroke='%238B6F47' stroke-width='1' fill='none' opacity='0.6'/><path d='M78 16c0-3 1-5 2-5s2 2 2 5' stroke='%238B6F47' stroke-width='1' fill='none' opacity='0.4'/></svg>" />
+<link rel="apple-touch-icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M62 30c-8 0-14 6-14 14 0 5 3 9 7 11l-3 8c-2 5-7 8-12 8-4 0-7-2-7-5 0-2 1-4 3-5l2-6c-5-3-9-8-9-15 0-11 9-20 20-20 6 0 11 3 14 7l-4 5c-2-3-6-5-10-5-8 0-14 6-14 14 0 5 3 10 8 12l3-8c3-7 9-12 16-12v6z' fill='%233A2517'/><path d='M70 22c0-4 3-7 6-7s6 3 6 7c0 3-2 5-4 6l2 8c-1 0-3-1-4-3l-4 2c0-2 1-4 0-6-1-2-2-4-2-7z' fill='%235A3A25'/><path d='M74 18c0-3 1-5 2-5s2 2 2 5' stroke='%238B6F47' stroke-width='1' fill='none' opacity='0.6'/><path d='M78 16c0-3 1-5 2-5s2 2 2 5' stroke='%238B6F47' stroke-width='1' fill='none' opacity='0.4'/></svg>" />
+<script crossorigin src="https://cdn.jsdelivr.net/npm/react@18/umd/react.production.min.js"></script>
+<script crossorigin src="https://cdn.jsdelivr.net/npm/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@babel/standalone@7/babel.min.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; padding: 0;
+    background: #F5EDE0;
+    color: #2B1810;
+    font-family: Georgia, 'Times New Roman', serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  #boot {
+    position: fixed; inset: 0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 20px;
+    background: radial-gradient(ellipse at center, #F5EDE0 0%, #E8D5B7 100%);
+    z-index: 9999;
+    transition: opacity 1s ease, visibility 1s ease;
+  }
+  #boot.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+
+  .boot-scene {
+    position: relative;
+    width: 200px; height: 200px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .boot-cup {
+    position: relative;
+    width: 110px; height: 90px;
+    animation: cupAppear 1s ease .2s both;
+  }
+  .cup-body {
+    width: 110px; height: 75px;
+    background: linear-gradient(180deg, #FFF 0%, #F0E6D2 100%);
+    border-radius: 8px 8px 40px 40px;
+    position: relative;
+    box-shadow: 0 8px 24px rgba(58,37,23,0.18), inset 0 -4px 8px rgba(58,37,23,0.08);
+  }
+  .cup-body::before {
+    content: '';
+    position: absolute;
+    top: 8px; left: 10px; right: 10px;
+    height: 14px;
+    background: radial-gradient(ellipse at center, #5A3A25 0%, #3A2517 100%);
+    border-radius: 50%;
+    animation: coffeeFill 1.2s ease .6s both;
+  }
+  .cup-handle {
+    position: absolute;
+    right: -22px; top: 18px;
+    width: 26px; height: 38px;
+    border: 7px solid #F0E6D2;
+    border-left: none;
+    border-radius: 0 20px 20px 0;
+    box-shadow: 3px 3px 8px rgba(58,37,23,0.12);
+  }
+  .cup-plate {
+    position: absolute;
+    bottom: -10px; left: 50%;
+    transform: translateX(-50%);
+    width: 140px; height: 14px;
+    background: linear-gradient(180deg, #FFF 0%, #E8D5B7 100%);
+    border-radius: 50%;
+    box-shadow: 0 4px 12px rgba(58,37,23,0.15);
+    animation: cupAppear 1s ease .2s both;
+  }
+  .steam {
+    position: absolute;
+    top: -10px; left: 50%;
+    transform: translateX(-50%);
+    width: 60px; height: 50px;
+  }
+  .steam-line {
+    position: absolute;
+    bottom: 0;
+    width: 3px;
+    background: linear-gradient(180deg, transparent 0%, rgba(255,255,255,0.7) 50%, transparent 100%);
+    border-radius: 50%;
+    filter: blur(1px);
+    animation: steamRise 2.2s ease-in-out infinite;
+  }
+  .steam-line:nth-child(1) { left: 12px; height: 35px; animation-delay: 0s; }
+  .steam-line:nth-child(2) { left: 28px; height: 45px; animation-delay: .4s; }
+  .steam-line:nth-child(3) { left: 44px; height: 38px; animation-delay: .8s; }
+
+  .boot-logo {
+    width: 90px; height: 90px;
+    margin-top: 10px;
+    animation: logoAppear 1s ease .8s both;
+  }
+  .boot-title {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: 400;
+    letter-spacing: 8px;
+    color: #3A2517;
+    margin: 0;
+    animation: titleAppear 1s ease 1s both;
+  }
+  .boot-subtitle {
+    font-size: 13px;
+    letter-spacing: 5px;
+    color: #8B6F47;
+    margin: 0;
+    animation: titleAppear 1s ease 1.2s both;
+  }
+  .boot-dots {
+    display: flex; gap: 8px;
+    margin-top: 16px;
+    animation: titleAppear 1s ease 1.4s both;
+  }
+  .boot-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #8B6F47;
+    animation: dotPulse 1.4s ease-in-out infinite;
+  }
+  .boot-dot:nth-child(2) { animation-delay: .2s; }
+  .boot-dot:nth-child(3) { animation-delay: .4s; }
+
+  @keyframes cupAppear {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes coffeeFill {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  @keyframes steamRise {
+    0% { opacity: 0; transform: translateY(0) scaleX(1); }
+    30% { opacity: 0.8; }
+    70% { opacity: 0.5; }
+    100% { opacity: 0; transform: translateY(-40px) scaleX(1.5); }
+  }
+  @keyframes logoAppear {
+    from { opacity: 0; transform: scale(0.5) rotate(-20deg); }
+    to { opacity: 1; transform: scale(1) rotate(0); }
+  }
+  @keyframes titleAppear {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes dotPulse {
+    0%, 100% { opacity: 0.3; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.2); }
+  }
+
+  #err {
+    max-width: 680px; margin: 40px auto; padding: 20px 24px;
+    font-family: ui-monospace, monospace; font-size: 13px; color: #b3402f;
+    white-space: pre-wrap; background: #fff; border-radius: 12px;
+    border: 1px solid rgba(179,64,47,.3);
+  }
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+<div id="boot">
+  <div class="boot-scene">
+    <div class="boot-cup">
+      <div class="steam">
+        <div class="steam-line"></div>
+        <div class="steam-line"></div>
+        <div class="steam-line"></div>
+      </div>
+      <div class="cup-body">
+        <div class="cup-handle"></div>
+      </div>
+      <div class="cup-plate"></div>
+    </div>
+  </div>
+  <svg class="boot-logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <path d="M62 30c-8 0-14 6-14 14 0 5 3 9 7 11l-3 8c-2 5-7 8-12 8-4 0-7-2-7-5 0-2 1-4 3-5l2-6c-5-3-9-8-9-15 0-11 9-20 20-20 6 0 11 3 14 7l-4 5c-2-3-6-5-10-5-8 0-14 6-14 14 0 5 3 10 8 12l3-8c3-7 9-12 16-12v6z" fill="#3A2517"/>
+    <path d="M70 22c0-4 3-7 6-7s6 3 6 7c0 3-2 5-4 6l2 8c-1 0-3-1-4-3l-4 2c0-2 1-4 0-6-1-2-2-4-2-7z" fill="#5A3A25"/>
+    <path d="M74 18c0-3 1-5 2-5s2 2 2 5" stroke="#8B6F47" stroke-width="1" fill="none" opacity="0.6"/>
+    <path d="M78 16c0-3 1-5 2-5s2 2 2 5" stroke="#8B6F47" stroke-width="1" fill="none" opacity="0.4"/>
+  </svg>
+  <p class="boot-title">S.COFFEE</p>
+  <p class="boot-subtitle">СМОЛЕНСК</p>
+  <div class="boot-dots">
+    <div class="boot-dot"></div>
+    <div class="boot-dot"></div>
+    <div class="boot-dot"></div>
+  </div>
+</div>
+<div id="root"></div>
+
+<script type="text/babel" data-presets="react">
+const { useState, useEffect, useRef, useCallback } = React;
+
+// SVG-логотип без белого фона — используется везде
+const LogoSVG = ({ size = 42, style = {} }) => (
+  <svg width={size} height={size} viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style={style}>
+    <path d="M62 30c-8 0-14 6-14 14 0 5 3 9 7 11l-3 8c-2 5-7 8-12 8-4 0-7-2-7-5 0-2 1-4 3-5l2-6c-5-3-9-8-9-15 0-11 9-20 20-20 6 0 11 3 14 7l-4 5c-2-3-6-5-10-5-8 0-14 6-14 14 0 5 3 10 8 12l3-8c3-7 9-12 16-12v6z" fill="#3A2517"/>
+    <path d="M70 22c0-4 3-7 6-7s6 3 6 7c0 3-2 5-4 6l2 8c-1 0-3-1-4-3l-4 2c0-2 1-4 0-6-1-2-2-4-2-7z" fill="#5A3A25"/>
+    <path d="M74 18c0-3 1-5 2-5s2 2 2 5" stroke="#8B6F47" strokeWidth="1" fill="none" opacity="0.6"/>
+    <path d="M78 16c0-3 1-5 2-5s2 2 2 5" stroke="#8B6F47" strokeWidth="1" fill="none" opacity="0.4"/>
+  </svg>
+);
+
+const IMG = {
+  interior: "https://image.qwenlm.ai/public_source/fca106bb-9b49-44a0-b3ae-d127bdd64141/1206e959b-97e6-44ed-bf05-f80fdbd59d03.png",
+  espresso: "https://image.qwenlm.ai/public_source/fca106bb-9b49-44a0-b3ae-d127bdd64141/137290bd2-feb2-414e-b597-1464566c0cc0.png",
+  americano: "https://image.qwenlm.ai/public_source/fca106bb-9b49-44a0-b3ae-d127bdd64141/11f011ecd-8b6e-4562-aeed-c3efaf31eed4.png",
+  cappuccino: "https://image.qwenlm.ai/public_source/fca106bb-9b49-44a0-b3ae-d127bdd64141/1fd9a72e4-c25f-4048-8986-014f387b0b8f.png",
+  latte: "https://image.qwenlm.ai/public_source/fca106bb-9b49-44a0-b3ae-d127bdd64141/19a05db30-9d92-42fd-bcdd-6e3b2dc19d1d.png",
+  raf: "https://image.qwenlm.ai/public_source/fca106bb-9b49-44a0-b3ae-d127bdd64141/101957941-7bbb-43c4-afbe-8f0c76c82221.png",
+  flatwhite: "https://image.qwenlm.ai/public_source/fca106bb-9b49-44a0-b3ae-d127bdd64141/12a1be3f0-7dcc-4372-946d-1bab534d9ccf.png",
+  icedlatte: "https://image.qwenlm.ai/public_source/fca106bb-9b49-44a0-b3ae-d127bdd64141/140ea01da-0ef3-471b-9710-6c1c1cbb3e49.png",
+  icedcaramel: "https://image.qwenlm.ai/public_source/fca106bb-9b49-44a0-b3ae-d127bdd64141/17be053c0-f067-4558-8e29-f3c98343289d.png",
+  coldbrew: "https://image.qwenlm.ai/public_source/fca106bb-9b49-44a0-b3ae-d127bdd64141/1ea81a22c-1f6e-4a42-a14d-ebda6adcc5d3.png",
+  matcha: "https://image.qwenlm.ai/public_source/fca106bb-9b49-44a0-b3ae-d127bdd64141/1ba073266-c1b8-4ed3-a5d2-3fb6811fa019.png",
+  lemonade: "https://image.qwenlm.ai/public_source/fca106bb-9b49-44a0-b3ae-d127bdd64141/1a5bc3d97-8f96-42bf-87cc-c30f497a3784.png",
+  cheesecake: "https://image.qwenlm.ai/public_source/fca106bb-9b49-44a0-b3ae-d127bdd64141/196d2d5b1-c730-44c1-8b4d-0bf3a527be76.png",
+  croissant: "https://image.qwenlm.ai/public_source/fca106bb-9b49-44a0-b3ae-d127bdd64141/16acec868-0973-4c27-8e5b-1ad6e270e938.png",
+  macarons: "https://image.qwenlm.ai/public_source/fca106bb-9b49-44a0-b3ae-d127bdd64141/1f15b2442-c496-402e-bd12-587028f4795e.png",
+  tiramisu: "https://image.qwenlm.ai/public_source/fca106bb-9b49-44a0-b3ae-d127bdd64141/1cc2affe3-6aa8-4f4c-aa1a-47b2c5d9fa42.png",
+  medovik: "https://image.qwenlm.ai/public_source/fca106bb-9b49-44a0-b3ae-d127bdd64141/1fce1a5bb-4857-4050-a5af-578021f6a6ee.png",
+  toast: "https://image.qwenlm.ai/public_source/fca106bb-9b49-44a0-b3ae-d127bdd64141/12dbe2b17-6e30-48c5-8bfa-6785ce5ce96b.png",
+  syrniki: "https://image.qwenlm.ai/public_source/fca106bb-9b49-44a0-b3ae-d127bdd64141/12ef2cadd-e89d-439a-a49a-20c1536d2603.png",
+  oatmeal: "https://image.qwenlm.ai/public_source/fca106bb-9b49-44a0-b3ae-d127bdd64141/1a652725b-173c-450a-a98b-e32bb6958659.png",
+  eggs: "https://image.qwenlm.ai/public_source/fca106bb-9b49-44a0-b3ae-d127bdd64141/1d6078dc8-3a3b-4ece-8c82-7cf0a3b30389.png",
+};
+
+const MENU = {
+  coffee: {
+    title: "Кофе",
+    items: [
+      { name: "Эспрессо", desc: "Классический крепкий, 30 мл", price: 120, img: IMG.espresso },
+      { name: "Американо", desc: "Эспрессо с горячей водой, 200 мл", price: 150, img: IMG.americano },
+      { name: "Капучино", desc: "Эспрессо, молоко, нежная пенка", price: 220, img: IMG.cappuccino },
+      { name: "Латте", desc: "Мягкий вкус, много молока", price: 240, img: IMG.latte },
+      { name: "Раф", desc: "Сливки, ваниль, эспрессо", price: 280, img: IMG.raf },
+      { name: "Флэт Уайт", desc: "Двойной эспрессо, молоко", price: 260, img: IMG.flatwhite },
+    ],
+  },
+  cold: {
+    title: "Холодные напитки",
+    items: [
+      { name: "Айс Латте", desc: "Холодный латте со льдом", price: 260, img: IMG.icedlatte },
+      { name: "Айс Карамель Маккиато", desc: "Карамель, молоко, эспрессо", price: 290, img: IMG.icedcaramel },
+      { name: "Колд Брю", desc: "Холодное заваривание 12 часов", price: 240, img: IMG.coldbrew },
+      { name: "Матча Латте", desc: "Японский зелёный чай", price: 320, img: IMG.matcha },
+      { name: "Лимонад", desc: "Домашний, сезонные вкусы", price: 180, img: IMG.lemonade },
+    ],
+  },
+  desserts: {
+    title: "Десерты",
+    items: [
+      { name: "Чизкейк Нью-Йорк", desc: "С ягодным соусом и мятой", price: 280, img: IMG.cheesecake },
+      { name: "Круассан", desc: "Свежая выпечка каждое утро", price: 180, img: IMG.croissant },
+      { name: "Макарон (6 шт)", desc: "Ассорти вкусов", price: 450, img: IMG.macarons },
+      { name: "Тирамису", desc: "Классический итальянский", price: 320, img: IMG.tiramisu },
+      { name: "Медовик", desc: "Домашний, со сметанным кремом", price: 240, img: IMG.medovik },
+    ],
+  },
+  breakfast: {
+    title: "Завтраки",
+    items: [
+      { name: "Авокадо-тост", desc: "Пашот, микрозелень, томаты", price: 380, img: IMG.toast },
+      { name: "Сырники", desc: "Со сметаной и вареньем", price: 290, img: IMG.syrniki },
+      { name: "Овсянка с ягодами", desc: "На молоке, с мёдом", price: 240, img: IMG.oatmeal },
+      { name: "Яичница с беконом", desc: "Тост, овощи, соус", price: 320, img: IMG.eggs },
+    ],
+  },
+};
+
+const GALLERY = [
+  { src: IMG.interior, caption: "Уютный интерьер" },
+  { src: IMG.latte, caption: "Латте-арт" },
+  { src: IMG.croissant, caption: "Свежая выпечка" },
+  { src: IMG.cheesecake, caption: "Авторские десерты" },
+  { src: IMG.toast, caption: "Завтраки весь день" },
+  { src: IMG.matcha, caption: "Матча латте" },
+];
+
+const IconBean = () => (
+  <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M24 6C18 6 12 12 12 22C12 32 18 40 24 42C30 40 36 32 36 22C36 12 30 6 24 6Z" stroke="#8B6F47" strokeWidth="2" fill="none"/>
+    <path d="M24 10C22 14 22 18 24 22C26 26 26 30 24 34" stroke="#8B6F47" strokeWidth="1.5" strokeLinecap="round"/>
+    <path d="M18 16C20 18 22 20 24 22" stroke="#8B6F47" strokeWidth="1" opacity="0.5"/>
+    <path d="M30 28C28 30 26 32 24 34" stroke="#8B6F47" strokeWidth="1" opacity="0.5"/>
+  </svg>
+);
+
+const IconCroissant = () => (
+  <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M8 28C8 20 14 14 24 14C34 14 40 20 40 28C40 32 36 34 32 34C28 34 26 30 24 30C22 30 20 34 16 34C12 34 8 32 8 28Z" stroke="#8B6F47" strokeWidth="2" fill="none"/>
+    <path d="M14 22C16 20 18 18 20 18" stroke="#8B6F47" strokeWidth="1" opacity="0.6"/>
+    <path d="M28 18C30 18 32 20 34 22" stroke="#8B6F47" strokeWidth="1" opacity="0.6"/>
+    <path d="M20 26C22 24 24 24 26 26" stroke="#8B6F47" strokeWidth="1" opacity="0.6"/>
+  </svg>
+);
+
+const IconLeaf = () => (
+  <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M24 8C24 8 12 12 12 24C12 32 18 38 24 40C30 38 36 32 36 24C36 12 24 8 24 8Z" stroke="#8B6F47" strokeWidth="2" fill="none"/>
+    <path d="M24 14V36" stroke="#8B6F47" strokeWidth="1.5"/>
+    <path d="M24 20C20 22 18 24 16 26" stroke="#8B6F47" strokeWidth="1" opacity="0.6"/>
+    <path d="M24 26C28 28 30 30 32 32" stroke="#8B6F47" strokeWidth="1" opacity="0.6"/>
+    <path d="M24 30C21 31 19 32 18 33" stroke="#8B6F47" strokeWidth="1" opacity="0.6"/>
+  </svg>
+);
+
+const IconHeart = () => (
+  <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M24 40C24 40 10 30 10 20C10 14 14 10 20 10C22 10 23 11 24 12C25 11 26 10 28 10C34 10 38 14 38 20C38 30 24 40 24 40Z" stroke="#8B6F47" strokeWidth="2" fill="none"/>
+    <path d="M20 20C20 18 22 16 24 18C26 16 28 18 28 20" stroke="#8B6F47" strokeWidth="1" opacity="0.5"/>
+  </svg>
+);
+
+function Header({ onNav, active }) {
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    window.addEventListener("scroll", onScroll);
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const links = [
+    { id: "about", label: "О нас" },
+    { id: "menu", label: "Меню" },
+    { id: "gallery", label: "Галерея" },
+    { id: "contacts", label: "Контакты" },
+  ];
+
+  const handleClick = (id) => {
+    setOpen(false);
+    onNav(id);
+  };
+
+  return (
+    <header style={{
+      position: "fixed", top: 0, left: 0, right: 0, zIndex: 100,
+      background: scrolled ? "rgba(245,237,224,0.96)" : "transparent",
+      backdropFilter: scrolled ? "blur(12px)" : "none",
+      borderBottom: scrolled ? "1px solid rgba(58,37,23,0.08)" : "none",
+      transition: "all .3s ease",
+    }}>
+      <div style={{
+        maxWidth: 1200, margin: "0 auto", padding: "14px 24px",
+        display: "flex", alignItems: "center", justifyContent: "space-between",
+      }}>
+        <a href="#top" onClick={(e) => { e.preventDefault(); onNav("top"); }}
+          style={{ display: "flex", alignItems: "center", gap: 10, textDecoration: "none", color: "#2B1810" }}>
+          <LogoSVG size={42} />
+          <span style={{ fontFamily: "Georgia, serif", fontSize: 20, fontWeight: 700, letterSpacing: 2 }}>
+            S.COFFEE
+          </span>
+        </a>
+
+        <nav style={{ display: "flex", gap: 28, alignItems: "center" }} className="desktop-nav">
+          {links.map((l) => (
+            <a key={l.id} href={`#${l.id}`}
+              onClick={(e) => { e.preventDefault(); handleClick(l.id); }}
+              style={{
+                textDecoration: "none", color: "#2B1810",
+                fontSize: 15, fontWeight: 500, letterSpacing: 1,
+                borderBottom: active === l.id ? "2px solid #8B6F47" : "2px solid transparent",
+                paddingBottom: 4, transition: "all .2s",
+              }}>
+              {l.label}
+            </a>
+          ))}
+          <a href="tel:+79037469568"
+            style={{
+              background: "#3A2517", color: "#F5EDE0",
+              padding: "10px 20px", borderRadius: 30,
+              textDecoration: "none", fontSize: 14, fontWeight: 600,
+              letterSpacing: 1, transition: "transform .2s",
+            }}
+            onMouseOver={(e) => e.currentTarget.style.transform = "scale(1.05)"}
+            onMouseOut={(e) => e.currentTarget.style.transform = "scale(1)"}>
+            +7 903 746 9568
+          </a>
+        </nav>
+
+        <button onClick={() => setOpen(!open)}
+          style={{
+            background: "none", border: "none", cursor: "pointer",
+            width: 40, height: 40, display: "none",
+            flexDirection: "column", justifyContent: "center", gap: 5,
+          }}
+          className="burger-btn" aria-label="Меню">
+          <span style={{ width: 24, height: 2, background: "#2B1810", transition: ".3s",
+            transform: open ? "rotate(45deg) translate(5px,5px)" : "none" }} />
+          <span style={{ width: 24, height: 2, background: "#2B1810", transition: ".3s",
+            opacity: open ? 0 : 1 }} />
+          <span style={{ width: 24, height: 2, background: "#2B1810", transition: ".3s",
+            transform: open ? "rotate(-45deg) translate(5px,-5px)" : "none" }} />
+        </button>
+      </div>
+
+      {open && (
+        <div style={{
+          background: "#F5EDE0", padding: "20px 24px",
+          display: "flex", flexDirection: "column", gap: 16,
+          borderTop: "1px solid rgba(58,37,23,0.08)",
+        }} className="mobile-menu">
+          {links.map((l) => (
+            <a key={l.id} href={`#${l.id}`}
+              onClick={(e) => { e.preventDefault(); handleClick(l.id); }}
+              style={{ textDecoration: "none", color: "#2B1810", fontSize: 16, fontWeight: 500 }}>
+              {l.label}
+            </a>
+          ))}
+          <a href="tel:+79037469568"
+            style={{
+              background: "#3A2517", color: "#F5EDE0",
+              padding: "12px 20px", borderRadius: 30,
+              textDecoration: "none", fontSize: 15, fontWeight: 600, textAlign: "center",
+            }}>
+            +7 903 746 9568
+          </a>
+        </div>
+      )}
+    </header>
+  );
+}
+
+function Hero({ onBook, onMenu }) {
+  return (
+    <section id="top" style={{
+      minHeight: "100vh", position: "relative",
+      display: "flex", alignItems: "center", justifyContent: "center",
+      overflow: "hidden",
+    }}>
+      <div style={{
+        position: "absolute", inset: 0,
+        backgroundImage: `url(${IMG.interior})`,
+        backgroundSize: "cover", backgroundPosition: "center",
+        filter: "brightness(0.55)",
+      }} />
+      <div style={{
+        position: "absolute", inset: 0,
+        background: "linear-gradient(180deg, rgba(43,24,16,0.3) 0%, rgba(43,24,16,0.7) 100%)",
+      }} />
+      <div style={{
+        position: "relative", zIndex: 2, textAlign: "center",
+        padding: "0 24px", maxWidth: 800, color: "#F5EDE0",
+      }}>
+        <div style={{
+          width: 110, height: 110, margin: "0 auto 24px",
+          animation: "floatIn 1s ease both",
+          display: "flex", alignItems: "center", justifyContent: "center",
+        }}>
+          <LogoSVG size={110} style={{ filter: "drop-shadow(0 4px 12px rgba(0,0,0,0.3))" }} />
+        </div>
+        <h1 style={{
+          fontFamily: "Georgia, serif", fontSize: "clamp(36px, 7vw, 72px)",
+          fontWeight: 400, letterSpacing: 4, margin: "0 0 16px",
+          lineHeight: 1.1, animation: "floatIn 1s ease .1s both",
+        }}>
+          S.Coffee
+        </h1>
+        <p style={{
+          fontSize: "clamp(14px, 2vw, 18px)", letterSpacing: 3,
+          margin: "0 0 32px", opacity: 0.9,
+          animation: "floatIn 1s ease .2s both",
+        }}>
+          СМОЛЕНСК · SPECIALTY КОФЕ · С 2020
+        </p>
+        <p style={{
+          fontSize: "clamp(16px, 2.2vw, 20px)", lineHeight: 1.6,
+          margin: "0 auto 40px", maxWidth: 560, opacity: 0.95,
+          animation: "floatIn 1s ease .3s both",
+        }}>
+          Уютное место, где каждая чашка — маленькое путешествие.
+          Свежая обжарка, авторские десерты и тёплая атмосфера.
+        </p>
+        <div style={{
+          display: "flex", gap: 16, justifyContent: "center", flexWrap: "wrap",
+          animation: "floatIn 1s ease .4s both",
+        }}>
+          <button onClick={onBook} style={{
+            background: "#C9A87C", color: "#2B1810",
+            padding: "16px 36px", borderRadius: 40,
+            border: "none", fontSize: 15, fontWeight: 600,
+            letterSpacing: 2, cursor: "pointer",
+            transition: "all .25s",
+          }}
+            onMouseOver={(e) => { e.currentTarget.style.background = "#F5EDE0"; e.currentTarget.style.transform = "translateY(-2px)"; }}
+            onMouseOut={(e) => { e.currentTarget.style.background = "#C9A87C"; e.currentTarget.style.transform = "none"; }}>
+            ЗАБРОНИРОВАТЬ СТОЛ
+          </button>
+          <button onClick={onMenu} style={{
+            background: "transparent", color: "#F5EDE0",
+            padding: "16px 36px", borderRadius: 40,
+            border: "2px solid #F5EDE0", fontSize: 15, fontWeight: 600,
+            letterSpacing: 2, cursor: "pointer",
+            transition: "all .25s",
+          }}
+            onMouseOver={(e) => { e.currentTarget.style.background = "#F5EDE0"; e.currentTarget.style.color = "#2B1810"; }}
+            onMouseOut={(e) => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = "#F5EDE0"; }}>
+            МЕНЮ
+          </button>
+        </div>
+      </div>
+
+      <style>{`
+        @keyframes floatIn {
+          from { opacity: 0; transform: translateY(20px); }
+          to { opacity: 1; transform: none; }
+        }
+      `}</style>
+    </section>
+  );
+}
+
+function About() {
+  const features = [
+    { icon: <IconBean />, title: "Specialty зерно", text: "Работаем с лучшими обжарщиками России. Свежая поставка каждую неделю." },
+    { icon: <IconCroissant />, title: "Своя пекарня", text: "Круассаны, чизкейки и макарон — готовим каждое утро с любовью." },
+    { icon: <IconLeaf />, title: "Уют и свет", text: "Просторный зал с панорамными окнами, мягкие диваны и быстрый Wi-Fi." },
+    { icon: <IconHeart />, title: "С заботой", text: "Бариста помнят ваш любимый напиток. Приходите — станете частью семьи." },
+  ];
+
+  return (
+    <section id="about" style={{ padding: "100px 24px", background: "#F5EDE0" }}>
+      <div style={{ maxWidth: 1100, margin: "0 auto" }} className="reveal">
+        <div style={{ textAlign: "center", marginBottom: 60 }}>
+          <span style={{ fontSize: 13, letterSpacing: 4, color: "#8B6F47", fontWeight: 600 }}>О НАС</span>
+          <h2 style={{
+            fontFamily: "Georgia, serif", fontSize: "clamp(28px, 4vw, 44px)",
+            fontWeight: 400, margin: "12px 0 0", color: "#2B1810",
+          }}>Больше, чем просто кофе</h2>
+        </div>
+
+        <div style={{
+          display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 32,
+        }}>
+          {features.map((f, i) => (
+            <div key={i} style={{
+              background: "#FFF", padding: 40, borderRadius: 16,
+              border: "1px solid rgba(58,37,23,0.08)",
+              transition: "transform .3s, box-shadow .3s",
+              display: "flex", flexDirection: "column", alignItems: "flex-start",
+            }}
+              onMouseOver={(e) => { e.currentTarget.style.transform = "translateY(-4px)"; e.currentTarget.style.boxShadow = "0 12px 32px rgba(58,37,23,0.1)"; }}
+              onMouseOut={(e) => { e.currentTarget.style.transform = "none"; e.currentTarget.style.boxShadow = "none"; }}>
+              <div style={{
+                width: 64, height: 64,
+                display: "flex", alignItems: "center", justifyContent: "center",
+                marginBottom: 24,
+                background: "linear-gradient(135deg, rgba(201,168,124,0.15) 0%, rgba(201,168,124,0.05) 100%)",
+                borderRadius: 12,
+              }}>
+                {f.icon}
+              </div>
+              <h3 style={{
+                fontFamily: "Georgia, serif", fontSize: 22,
+                fontWeight: 400, margin: "0 0 12px", color: "#2B1810",
+              }}>{f.title}</h3>
+              <p style={{ fontSize: 15, lineHeight: 1.6, color: "#5A4030", margin: 0 }}>{f.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function MenuSection({ onBook }) {
+  const [active, setActive] = useState("coffee");
+  const categories = Object.keys(MENU);
+
+  return (
+    <section id="menu" style={{ padding: "100px 24px", background: "#EDE0CC" }}>
+      <div style={{ maxWidth: 1200, margin: "0 auto" }} className="reveal">
+        <div style={{ textAlign: "center", marginBottom: 50 }}>
+          <span style={{ fontSize: 13, letterSpacing: 4, color: "#8B6F47", fontWeight: 600 }}>МЕНЮ</span>
+          <h2 style={{
+            fontFamily: "Georgia, serif", fontSize: "clamp(28px, 4vw, 44px)",
+            fontWeight: 400, margin: "12px 0 0", color: "#2B1810",
+          }}>Наши напитки и блюда</h2>
+        </div>
+
+        <div style={{
+          display: "flex", justifyContent: "center", gap: 8, flexWrap: "wrap", marginBottom: 48,
+        }}>
+          {categories.map((c) => (
+            <button key={c} onClick={() => setActive(c)} style={{
+              background: active === c ? "#3A2517" : "transparent",
+              color: active === c ? "#F5EDE0" : "#3A2517",
+              border: "1.5px solid #3A2517",
+              padding: "12px 24px", borderRadius: 30,
+              fontSize: 14, fontWeight: 600, letterSpacing: 1.5,
+              cursor: "pointer", transition: "all .25s",
+              fontFamily: "Georgia, serif",
+            }}
+              onMouseOver={(e) => { if (active !== c) e.currentTarget.style.background = "rgba(58,37,23,0.08)"; }}
+              onMouseOut={(e) => { if (active !== c) e.currentTarget.style.background = "transparent"; }}>
+              {MENU[c].title.toUpperCase()}
+            </button>
+          ))}
+        </div>
+
+        <div style={{
+          display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: 24,
+        }}>
+          {MENU[active].items.map((item, i) => (
+            <div key={i} style={{
+              background: "#FFF", borderRadius: 16, overflow: "hidden",
+              border: "1px solid rgba(58,37,23,0.08)",
+              transition: "transform .3s, box-shadow .3s",
+              display: "flex", flexDirection: "column",
+            }}
+              onMouseOver={(e) => { e.currentTarget.style.transform = "translateY(-4px)"; e.currentTarget.style.boxShadow = "0 16px 40px rgba(58,37,23,0.12)"; }}
+              onMouseOut={(e) => { e.currentTarget.style.transform = "none"; e.currentTarget.style.boxShadow = "none"; }}>
+              <div style={{ height: 220, overflow: "hidden", position: "relative", background: "#F5EDE0" }}>
+                <img src={item.img} alt={item.name} style={{
+                  width: "100%", height: "100%", objectFit: "cover",
+                  transition: "transform .6s",
+                }}
+                  onMouseOver={(e) => e.currentTarget.style.transform = "scale(1.08)"}
+                  onMouseOut={(e) => e.currentTarget.style.transform = "scale(1)"} />
+              </div>
+              <div style={{ padding: "22px 24px", flex: 1, display: "flex", flexDirection: "column" }}>
+                <div style={{
+                  display: "flex", justifyContent: "space-between", alignItems: "flex-start",
+                  marginBottom: 8, gap: 12,
+                }}>
+                  <h3 style={{
+                    fontFamily: "Georgia, serif", fontSize: 22,
+                    fontWeight: 400, margin: 0, color: "#2B1810",
+                  }}>{item.name}</h3>
+                  <span style={{
+                    fontSize: 20, fontWeight: 700, color: "#8B6F47",
+                    whiteSpace: "nowrap",
+                  }}>{item.price} ₽</span>
+                </div>
+                <p style={{ fontSize: 14, lineHeight: 1.5, color: "#6B5343", margin: "0 0 18px", flex: 1 }}>
+                  {item.desc}
+                </p>
+                <button onClick={onBook} style={{
+                  background: "transparent", color: "#3A2517",
+                  border: "1.5px solid #3A2517",
+                  padding: "12px 0", borderRadius: 30,
+                  fontSize: 13, fontWeight: 600, letterSpacing: 2,
+                  cursor: "pointer", transition: "all .25s",
+                  fontFamily: "Georgia, serif",
+                }}
+                  onMouseOver={(e) => { e.currentTarget.style.background = "#3A2517"; e.currentTarget.style.color = "#F5EDE0"; }}
+                  onMouseOut={(e) => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = "#3A2517"; }}>
+                  ЗАКАЗАТЬ
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Gallery() {
+  const [lightbox, setLightbox] = useState(null);
+
+  return (
+    <section id="gallery" style={{ padding: "100px 24px", background: "#F5EDE0" }}>
+      <div style={{ maxWidth: 1200, margin: "0 auto" }} className="reveal">
+        <div style={{ textAlign: "center", marginBottom: 50 }}>
+          <span style={{ fontSize: 13, letterSpacing: 4, color: "#8B6F47", fontWeight: 600 }}>АТМОСФЕРА</span>
+          <h2 style={{
+            fontFamily: "Georgia, serif", fontSize: "clamp(28px, 4vw, 44px)",
+            fontWeight: 400, margin: "12px 0 0", color: "#2B1810",
+          }}>Загляните к нам</h2>
+        </div>
+
+        <div style={{
+          display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: 16,
+        }}>
+          {GALLERY.map((g, i) => (
+            <div key={i} onClick={() => setLightbox(g)} style={{
+              borderRadius: 14, overflow: "hidden", cursor: "pointer",
+              position: "relative", aspectRatio: "4/3",
+              transition: "transform .3s",
+            }}
+              onMouseOver={(e) => e.currentTarget.style.transform = "scale(1.02)"}
+              onMouseOut={(e) => e.currentTarget.style.transform = "none"}>
+              <img src={g.src} alt={g.caption} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+              <div style={{
+                position: "absolute", inset: 0,
+                background: "linear-gradient(180deg, transparent 60%, rgba(43,24,16,0.7) 100%)",
+                display: "flex", alignItems: "flex-end", padding: 20,
+              }}>
+                <span style={{ color: "#F5EDE0", fontSize: 15, fontWeight: 500, letterSpacing: 1 }}>
+                  {g.caption}
+                </span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {lightbox && (
+        <div onClick={() => setLightbox(null)} style={{
+          position: "fixed", inset: 0, zIndex: 200,
+          background: "rgba(43,24,16,0.92)",
+          display: "flex", alignItems: "center", justifyContent: "center",
+          padding: 24, cursor: "pointer",
+          animation: "fadeIn .3s ease",
+        }}>
+          <img src={lightbox.src} alt={lightbox.caption} style={{
+            maxWidth: "90%", maxHeight: "85vh", objectFit: "contain", borderRadius: 12,
+          }} />
+          <button onClick={() => setLightbox(null)} style={{
+            position: "absolute", top: 20, right: 24,
+            background: "none", border: "none", color: "#F5EDE0",
+            fontSize: 32, cursor: "pointer", lineHeight: 1,
+          }}>✕</button>
+          <style>{`@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }`}</style>
+        </div>
+      )}
+    </section>
+  );
+}
+
+function Contacts({ onBook }) {
+  return (
+    <section id="contacts" style={{ padding: "100px 24px", background: "#3A2517", color: "#F5EDE0" }}>
+      <div style={{ maxWidth: 1100, margin: "0 auto" }} className="reveal">
+        <div style={{ textAlign: "center", marginBottom: 50 }}>
+          <span style={{ fontSize: 13, letterSpacing: 4, color: "#C9A87C", fontWeight: 600 }}>КОНТАКТЫ</span>
+          <h2 style={{
+            fontFamily: "Georgia, serif", fontSize: "clamp(28px, 4vw, 44px)",
+            fontWeight: 400, margin: "12px 0 0",
+          }}>Ждём вас в гости</h2>
+        </div>
+
+        <div style={{
+          display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 32, marginBottom: 48,
+        }}>
+          {[
+            { label: "Адрес", value: "г. Смоленск, ул. Большая Советская, 12" },
+            { icon: "🕐", label: "Часы работы", value: "Пн–Вс · 08:00 – 22:00" },
+            { icon: "📞", label: "Телефон", value: "+7 903 746 9568", href: "tel:+79037469568" },
+            { icon: "📷", label: "Instagram", value: "@s.coffee.smol", href: "https://www.instagram.com/s.coffee.smol?igsh=MWs0NnZqdXA0aG1maQ==" },
+          ].map((c, i) => (
+            <div key={i} style={{
+              background: "rgba(245,237,224,0.06)",
+              border: "1px solid rgba(245,237,224,0.12)",
+              borderRadius: 14, padding: 28,
+              transition: "all .3s",
+            }}
+              onMouseOver={(e) => { e.currentTarget.style.background = "rgba(245,237,224,0.1)"; e.currentTarget.style.transform = "translateY(-4px)"; }}
+              onMouseOut={(e) => { e.currentTarget.style.background = "rgba(245,237,224,0.06)"; e.currentTarget.style.transform = "none"; }}>
+              {c.icon && <div style={{ fontSize: 32, marginBottom: 12 }}>{c.icon}</div>}
+              <div style={{ fontSize: 12, letterSpacing: 2, color: "#C9A87C", marginBottom: 8, fontWeight: 600 }}>
+                {c.label.toUpperCase()}
+              </div>
+              {c.href ? (
+                <a href={c.href} target="_blank" rel="noopener noreferrer"
+                  style={{ color: "#F5EDE0", fontSize: 16, textDecoration: "none", fontWeight: 500, lineHeight: 1.4, display: "block" }}>
+                  {c.value}
+                </a>
+              ) : (
+                <div style={{ fontSize: 16, lineHeight: 1.4, fontWeight: 500 }}>{c.value}</div>
+              )}
+            </div>
+          ))}
+        </div>
+
+        <div style={{ textAlign: "center" }}>
+          <button onClick={onBook} style={{
+            background: "#C9A87C", color: "#2B1810",
+            padding: "18px 48px", borderRadius: 40,
+            border: "none", fontSize: 15, fontWeight: 700,
+            letterSpacing: 2, cursor: "pointer",
+            transition: "all .25s",
+          }}
+            onMouseOver={(e) => { e.currentTarget.style.background = "#F5EDE0"; e.currentTarget.style.transform = "scale(1.05)"; }}
+            onMouseOut={(e) => { e.currentTarget.style.background = "#C9A87C"; e.currentTarget.style.transform = "scale(1)"; }}>
+            ЗАБРОНИРОВАТЬ СТОЛ
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Footer() {
+  const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
+
+  return (
+    <footer style={{ background: "#2B1810", color: "#C9A87C", padding: "40px 24px 24px" }}>
+      <div style={{
+        maxWidth: 1200, margin: "0 auto",
+        display: "flex", flexWrap: "wrap", justifyContent: "space-between",
+        alignItems: "center", gap: 20,
+      }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+          <LogoSVG size={36} />
+          <span style={{ fontFamily: "Georgia, serif", fontSize: 18, letterSpacing: 2, color: "#F5EDE0" }}>
+            S.COFFEE
+          </span>
+        </div>
+
+        <div style={{ fontSize: 13, color: "#8B6F47", textAlign: "center", flex: 1 }}>
+          © 2026 S.Coffee Смоленск. Все права защищены.
+        </div>
+
+        <button onClick={scrollToTop} style={{
+          background: "transparent", color: "#C9A87C",
+          border: "1px solid #8B6F47",
+          padding: "10px 20px", borderRadius: 30,
+          fontSize: 13, cursor: "pointer", letterSpacing: 1,
+          transition: "all .25s",
+        }}
+          onMouseOver={(e) => { e.currentTarget.style.background = "#C9A87C"; e.currentTarget.style.color = "#2B1810"; }}
+          onMouseOut={(e) => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = "#C9A87C"; }}>
+          ↑ Наверх
+        </button>
+      </div>
+
+      <div style={{
+        maxWidth: 1200, margin: "24px auto 0",
+        paddingTop: 20, borderTop: "1px solid rgba(201,168,124,0.15)",
+        textAlign: "center", fontSize: 12, color: "#8B6F47",
+      }}>
+        Разработка сайта —{" "}
+        <a href="https://t.me/tilloew1" target="_blank" rel="noopener noreferrer"
+          style={{ color: "#C9A87C", textDecoration: "none", fontWeight: 600,
+            borderBottom: "1px solid transparent", transition: ".2s",
+          }}
+          onMouseOver={(e) => e.currentTarget.style.borderBottomColor = "#C9A87C"}
+          onMouseOut={(e) => e.currentTarget.style.borderBottomColor = "transparent"}>
+          Анушервон
+        </a>
+      </div>
+    </footer>
+  );
+}
+
+function BookingModal({ open, onClose }) {
+  const [form, setForm] = useState({ name: "", phone: "", date: "", time: "", guests: 2, msg: "" });
+  const [sent, setSent] = useState(false);
+
+  if (!open) return null;
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setSent(true);
+    setTimeout(() => { setSent(false); onClose(); setForm({ name: "", phone: "", date: "", time: "", guests: 2, msg: "" }); }, 2200);
+  };
+
+  const inputStyle = {
+    width: "100%", padding: "14px 16px", borderRadius: 10,
+    border: "1px solid rgba(58,37,23,0.2)", background: "#FFF",
+    fontSize: 15, fontFamily: "Georgia, serif", color: "#2B1810",
+    outline: "none", transition: "border-color .2s",
+  };
+
+  return (
+    <div onClick={onClose} style={{
+      position: "fixed", inset: 0, zIndex: 300,
+      background: "rgba(43,24,16,0.7)", backdropFilter: "blur(8px)",
+      display: "flex", alignItems: "center", justifyContent: "center",
+      padding: 20, animation: "fadeIn .3s ease",
+    }}>
+      <div onClick={(e) => e.stopPropagation()} style={{
+        background: "#F5EDE0", borderRadius: 20, padding: 36,
+        maxWidth: 480, width: "100%", position: "relative",
+        maxHeight: "90vh", overflow: "auto",
+        animation: "slideUp .4s ease",
+      }}>
+        <button onClick={onClose} style={{
+          position: "absolute", top: 16, right: 16,
+          background: "none", border: "none", fontSize: 24,
+          cursor: "pointer", color: "#3A2517", lineHeight: 1,
+        }}>✕</button>
+
+        {sent ? (
+          <div style={{ textAlign: "center", padding: "40px 0" }}>
+            <div style={{ fontSize: 56, marginBottom: 16, color: "#3A2517" }}>✓</div>
+            <h3 style={{ fontFamily: "Georgia, serif", fontSize: 24, margin: "0 0 8px", color: "#2B1810" }}>
+              Заявка отправлена!
+            </h3>
+            <p style={{ color: "#5A4030", margin: 0 }}>Мы перезвоним вам в течение 15 минут</p>
+          </div>
+        ) : (
+          <>
+            <h3 style={{
+              fontFamily: "Georgia, serif", fontSize: 28,
+              fontWeight: 400, margin: "0 0 8px", color: "#2B1810",
+            }}>Бронь столика</h3>
+            <p style={{ color: "#6B5343", fontSize: 14, margin: "0 0 28px" }}>
+              Оставьте заявку — мы подтвердим бронь по телефону
+            </p>
+
+            <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+              <input required placeholder="Ваше имя" value={form.name}
+                onChange={(e) => setForm({ ...form, name: e.target.value })}
+                style={inputStyle} />
+              <input required type="tel" placeholder="Телефон" value={form.phone}
+                onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                style={inputStyle} />
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+                <input required type="date" value={form.date}
+                  onChange={(e) => setForm({ ...form, date: e.target.value })}
+                  style={inputStyle} />
+                <input required type="time" value={form.time}
+                  onChange={(e) => setForm({ ...form, time: e.target.value })}
+                  style={inputStyle} />
+              </div>
+              <select value={form.guests}
+                onChange={(e) => setForm({ ...form, guests: e.target.value })}
+                style={inputStyle}>
+                {[1,2,3,4,5,6,7,8].map((n) => <option key={n} value={n}>{n} {n===1?"гость":n<5?"гостя":"гостей"}</option>)}
+              </select>
+              <textarea placeholder="Комментарий (необязательно)" rows={3} value={form.msg}
+                onChange={(e) => setForm({ ...form, msg: e.target.value })}
+                style={{ ...inputStyle, resize: "vertical", fontFamily: "Georgia, serif" }} />
+
+              <button type="submit" style={{
+                background: "#3A2517", color: "#F5EDE0",
+                padding: "16px", borderRadius: 30, border: "none",
+                fontSize: 15, fontWeight: 600, letterSpacing: 2,
+                cursor: "pointer", transition: "all .25s",
+                marginTop: 8,
+              }}
+                onMouseOver={(e) => e.currentTarget.style.background = "#5A3A25"}
+                onMouseOut={(e) => e.currentTarget.style.background = "#3A2517"}>
+                ОТПРАВИТЬ ЗАЯВКУ
+              </button>
+            </form>
+          </>
+        )}
+
+        <style>{`
+          @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+          @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+        `}</style>
+      </div>
+    </div>
+  );
+}
+
+function App() {
+  const [bookingOpen, setBookingOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("top");
+
+  const scrollTo = useCallback((id) => {
+    if (id === "top") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      setActiveSection("top");
+      return;
+    }
+    const el = document.getElementById(id);
+    if (el) {
+      const offset = 80;
+      const top = el.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top, behavior: "smooth" });
+      setActiveSection(id);
+    }
+  }, []);
+
+  useEffect(() => {
+    const sections = ["top", "about", "menu", "gallery", "contacts"];
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          const id = entry.target.id;
+          if (sections.includes(id)) setActiveSection(id);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll(".reveal, section[id]").forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <>
+      <Header onNav={scrollTo} active={activeSection} />
+      <Hero onBook={() => setBookingOpen(true)} onMenu={() => scrollTo("menu")} />
+      <About />
+      <MenuSection onBook={() => setBookingOpen(true)} />
+      <Gallery />
+      <Contacts onBook={() => setBookingOpen(true)} />
+      <Footer />
+      <BookingModal open={bookingOpen} onClose={() => setBookingOpen(false)} />
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(React.createElement(App));
+</script>
+
+<script>
+  window.addEventListener("load", () => {
+    setTimeout(() => {
+      const boot = document.getElementById("boot");
+      if (boot) {
+        boot.classList.add("hide");
+        setTimeout(() => boot.remove(), 1000);
+      }
+    }, 3200);
+  });
+
+  const style = document.createElement("style");
+  style.textContent = `
+    @media (max-width: 768px) {
+      .desktop-nav { display: none !important; }
+      .burger-btn { display: flex !important; }
+    }
+    @media (min-width: 769px) {
+      .mobile-menu { display: none !important; }
+    }
+  `;
+  document.head.appendChild(style);
+</script>
+</body>
+</html>
+
